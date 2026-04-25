@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Majlis Darul Quaza wa Sharai Qidmat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  :root {
+    --green-dark: #0d3b1f;
+    --green-mid: #1a6b3c;
+    --green-light: #2d9459;
+    --gold: #c8a84b;
+    --gold-light: #e0c97a;
+    --cream: #faf7f2;
+    --warm-white: #fff9f0;
+    --text-dark: #1a1a1a;
+    --text-mid: #444;
+    --text-light: #888;
+    --shadow: 0 4px 30px rgba(0,0,0,0.12);
+    --shadow-gold: 0 4px 20px rgba(200,168,75,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── Islamic Pattern SVG background ─── */
+  .pattern-bg {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a84b' fill-opacity='0.07'%3E%3Cpath d='M30 0l8.66 5V15L30 20l-8.66-5V5L30 0zm0 40l8.66 5v10L30 60l-8.66-5V45L30 40zM0 20l8.66 5v10L0 40l-8.66-5V25L0 20zm60 0l8.66 5v10L60 40l-8.66-5V25L60 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .geometric-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M0 40 L40 0 L80 40 L40 80 Z' fill='none' stroke='%23c8a84b' stroke-width='0.4' stroke-opacity='0.15'/%3E%3Ccircle cx='40' cy='40' r='20' fill='none' stroke='%23c8a84b' stroke-width='0.4' stroke-opacity='0.12'/%3E%3Cpath d='M40 20 L60 40 L40 60 L20 40 Z' fill='none' stroke='%231a6b3c' stroke-width='0.4' stroke-opacity='0.1'/%3E%3C/svg%3E");
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(13, 59, 31, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+  }
+  nav.scrolled { height: 60px; background: rgba(13, 59, 31, 0.99); }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo {
+    width: 42px; height: 42px; border: 2px solid var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1.2rem;
+  }
+  .nav-title { color: white; font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 600; line-height: 1.2; }
+  .nav-title span { display: block; font-size: 0.65rem; color: var(--gold-light); font-family: 'Lato', sans-serif; font-weight: 300; letter-spacing: 1px; }
+
+  .nav-links { display: flex; gap: 5px; list-style: none; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 0.82rem; padding: 6px 12px; border-radius: 4px;
+    transition: all 0.25s; letter-spacing: 0.5px;
+  }
+  .nav-links a:hover { color: var(--gold); background: rgba(200,168,75,0.1); }
+  .nav-links .cta-nav {
+    background: var(--gold); color: var(--green-dark) !important;
+    font-weight: 700; border-radius: 25px; padding: 7px 18px;
+  }
+  .nav-links .cta-nav:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 70px; left: 0; right: 0;
+    background: var(--green-dark); padding: 20px; z-index: 999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; color: white; text-decoration: none;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.95rem;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-dark) 0%, #0f4a28 40%, #1a6b3c 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 5% 80px;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M50 5 L95 27.5 L95 72.5 L50 95 L5 72.5 L5 27.5 Z' fill='none' stroke='%23c8a84b' stroke-width='0.5' stroke-opacity='0.15'/%3E%3Cpath d='M50 20 L80 35 L80 65 L50 80 L20 65 L20 35 Z' fill='none' stroke='%23c8a84b' stroke-width='0.5' stroke-opacity='0.1'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23ffffff' stroke-width='0.4' stroke-opacity='0.06'/%3E%3C/svg%3E");
+    background-size: 100px 100px;
+    opacity: 0.6;
+  }
+
+  .hero-glow {
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,168,75,0.15); border: 1px solid rgba(200,168,75,0.4);
+    color: var(--gold-light); padding: 6px 20px; border-radius: 30px;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeInDown 0.8s ease;
+  }
+
+  .hero-arabic {
+    font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--gold);
+    margin-bottom: 12px; animation: fadeInDown 0.9s ease;
+    text-shadow: 0 2px 12px rgba(200,168,75,0.3);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem);
+    color: white; font-weight: 700; line-height: 1.2; margin-bottom: 12px;
+    animation: fadeInDown 1s ease;
+  }
+  .hero-title .gold { color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: rgba(255,255,255,0.8);
+    margin-bottom: 24px; animation: fadeInDown 1.1s ease;
+  }
+
+  .hero-tagline {
+    font-size: 1rem; color: rgba(255,255,255,0.65); margin-bottom: 40px;
+    line-height: 1.7; max-width: 600px; margin-left: auto; margin-right: auto;
+    animation: fadeInDown 1.2s ease;
+  }
+
+  .hero-divider {
+    width: 80px; height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 36px; animation: fadeIn 1.3s ease;
+  }
+
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1.3s ease; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--green-dark); padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    border: none; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(200,168,75,0.4);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,168,75,0.5); }
+
+  .btn-outline {
+    background: transparent; color: white; padding: 14px 32px; border-radius: 50px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.4); cursor: pointer;
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; margin-top: 60px;
+    flex-wrap: wrap; animation: fadeInUp 1.5s ease;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+  .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  .hero-scroll {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: bounce 2s infinite;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,107,60,0.1); color: var(--green-mid);
+    padding: 5px 16px; border-radius: 20px; font-size: 0.75rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--green-dark); font-weight: 700; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-title .gold { color: var(--gold); }
+
+  .section-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--green-mid), var(--gold));
+    border-radius: 2px; margin-bottom: 20px;
+  }
+
+  .section-lead { font-size: 1.1rem; color: var(--text-mid); line-height: 1.8; max-width: 650px; }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--warm-white); }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-card-main {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    border-radius: 20px; padding: 48px 40px; color: white; position: relative; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .about-card-main::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(200,168,75,0.12);
+  }
+  .about-card-main .arabic-text {
+    font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold-light);
+    margin-bottom: 16px; text-align: center;
+  }
+  .about-card-main p { font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.85); }
+
+  .about-badge-float {
+    position: absolute; bottom: -20px; right: 30px;
+    background: white; border: 3px solid var(--gold); border-radius: 14px;
+    padding: 14px 20px; text-align: center; box-shadow: var(--shadow-gold);
+  }
+  .about-badge-float .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--green-mid); font-weight: 700; }
+  .about-badge-float .lbl { font-size: 0.7rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+
+  .about-text { padding-top: 20px; }
+  .about-text p { font-size: 1rem; color: var(--text-mid); line-height: 1.9; margin-bottom: 20px; }
+
+  .about-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(26,107,60,0.08); border: 1px solid rgba(26,107,60,0.2);
+    color: var(--green-mid); padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 50px; }
+
+  .service-card {
+    background: white; border-radius: 16px; padding: 32px 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07); border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.35s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--green-mid), var(--gold));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(26,107,60,0.1), rgba(200,168,75,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: var(--green-mid); margin-bottom: 20px;
+    transition: all 0.35s;
+  }
+  .service-card:hover .service-icon { background: linear-gradient(135deg, var(--green-mid), var(--green-light)); color: white; }
+
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-dark); margin-bottom: 10px; }
+  .service-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; }
+
+  /* ─── DIGITAL NIKAH HIGHLIGHT ─── */
+  #digital-nikah {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #0f4a28 100%);
+    position: relative; overflow: hidden;
+  }
+  #digital-nikah::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 10 L110 35 L110 85 L60 110 L10 85 L10 35 Z' fill='none' stroke='%23c8a84b' stroke-width='0.6' stroke-opacity='0.12'/%3E%3C/svg%3E");
+    background-size: 120px;
+  }
+
+  .nikah-highlight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+
+  .nikah-highlight-text .section-badge { background: rgba(200,168,75,0.15); color: var(--gold-light); }
+  .nikah-highlight-text .section-title { color: white; }
+  .nikah-highlight-text .section-divider { background: linear-gradient(to right, var(--gold), transparent); }
+  .nikah-highlight-text p { color: rgba(255,255,255,0.8); line-height: 1.9; font-size: 1rem; margin-bottom: 16px; }
+
+  .nikah-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 20px; padding: 36px;
+  }
+  .nikah-feature {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px;
+  }
+  .nikah-feature:last-child { margin-bottom: 0; }
+  .nikah-feat-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(200,168,75,0.2); display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1.1rem;
+  }
+  .nikah-feat-text h4 { color: var(--gold-light); font-size: 1rem; margin-bottom: 6px; font-family: 'Playfair Display', serif; }
+  .nikah-feat-text p { color: rgba(255,255,255,0.7); font-size: 0.88rem; line-height: 1.7; }
+
+  /* ─── TEAM ─── */
+  #team { background: var(--warm-white); }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 50px; }
+
+  .team-card {
+    background: white; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: all 0.35s;
+    text-align: center;
+  }
+  .team-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(0,0,0,0.12); }
+
+  .team-card-header {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    padding: 32px 20px 20px;
+    position: relative;
+  }
+  .team-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(200,168,75,0.2); border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: var(--gold); margin: 0 auto 14px;
+  }
+  .team-name { font-family: 'Playfair Display', serif; color: white; font-size: 1.05rem; line-height: 1.3; }
+  .team-role {
+    display: inline-block; margin-top: 8px;
+    background: rgba(200,168,75,0.25); color: var(--gold-light);
+    font-size: 0.7rem; padding: 3px 12px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+  .team-card-body { padding: 20px; }
+  .team-loc { font-size: 0.82rem; color: var(--text-light); display: flex; align-items: center; gap: 6px; justify-content: center; }
+
+  /* ─── GOVERNING COUNCIL ─── */
+  #governing { background: var(--cream); }
+
+  .council-intro {
+    background: white; border-radius: 20px; padding: 40px; margin-bottom: 48px;
+    border-left: 5px solid var(--gold); box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .council-intro p { font-size: 1rem; color: var(--text-mid); line-height: 1.8; }
+
+  .expansion-timeline { display: flex; align-items: center; gap: 0; margin: 40px 0; flex-wrap: wrap; justify-content: center; }
+  .timeline-node {
+    background: white; border: 2px solid var(--gold); border-radius: 12px;
+    padding: 16px 24px; text-align: center; min-width: 160px;
+    box-shadow: var(--shadow-gold);
+  }
+  .timeline-node .city { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-dark); font-weight: 700; }
+  .timeline-node .sub { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
+  .timeline-arrow { font-size: 1.5rem; color: var(--gold); padding: 0 12px; }
+
+  .council-structure { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .council-role-card {
+    background: white; border-radius: 14px; padding: 24px 20px; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-top: 3px solid var(--green-mid);
+    transition: all 0.3s;
+  }
+  .council-role-card:hover { transform: translateY(-4px); border-top-color: var(--gold); }
+  .council-role-icon { font-size: 2rem; color: var(--green-mid); margin-bottom: 12px; }
+  .council-role-card h4 { font-size: 0.95rem; color: var(--green-dark); margin-bottom: 6px; font-weight: 700; }
+  .council-role-card p { font-size: 0.8rem; color: var(--text-light); }
+  .council-note {
+    margin-top: 32px; background: rgba(200,168,75,0.1); border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 12px; padding: 20px 24px; display: flex; align-items: flex-start; gap: 14px;
+  }
+  .council-note i { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .council-note p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; }
+
+  /* ─── NIKAH SERVICES ─── */
+  #nikah-services { background: var(--warm-white); }
+  .nikah-services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-top: 50px; }
+  .nikah-info-list { list-style: none; }
+  .nikah-info-list li {
+    display: flex; align-items: flex-start; gap: 14px; padding: 16px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .nikah-info-list li:last-child { border-bottom: none; }
+  .nikah-info-list .icon { color: var(--green-mid); font-size: 1rem; flex-shrink: 0; margin-top: 4px; }
+  .nikah-info-list li div h4 { font-size: 0.95rem; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+  .nikah-info-list li div p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+
+  /* ─── BOOKING FORM ─── */
+  .booking-form-card {
+    background: white; border-radius: 20px; padding: 36px;
+    box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.06);
+  }
+  .booking-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green-dark); margin-bottom: 8px; }
+  .booking-form-card p { font-size: 0.88rem; color: var(--text-light); margin-bottom: 24px; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 11px 16px; border: 1.5px solid #e0ddd8; border-radius: 10px;
+    font-family: 'Lato', sans-serif; font-size: 0.9rem; color: var(--text-dark);
+    background: var(--cream); transition: border-color 0.25s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green-mid); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  /* ─── MARRIAGE REGISTRATION ─── */
+  #marriage-reg { background: var(--cream); }
+  .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 50px; }
+  .reg-steps { counter-reset: step; }
+  .reg-step {
+    display: flex; gap: 18px; margin-bottom: 28px; align-items: flex-start;
+  }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+    color: white; font-weight: 700; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .reg-step h4 { font-size: 0.95rem; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+  .reg-step p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+
+  .law-card {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    border-radius: 20px; padding: 36px; color: white;
+    position: relative; overflow: hidden;
+  }
+  .law-card::before {
+    content: '⚖'; position: absolute; right: -20px; bottom: -20px;
+    font-size: 8rem; opacity: 0.05;
+  }
+  .law-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 20px; }
+  .law-point { display: flex; gap: 12px; margin-bottom: 18px; align-items: flex-start; }
+  .law-point i { color: var(--gold); flex-shrink: 0; margin-top: 4px; }
+  .law-point p { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.7; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--warm-white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; margin-top: 50px; }
+
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 24px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(26,107,60,0.1); display: flex; align-items: center; justify-content: center;
+    color: var(--green-mid); font-size: 1rem;
+  }
+  .contact-item h4 { font-size: 0.85rem; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+  .contact-item p, .contact-item a { font-size: 0.9rem; color: var(--text-mid); text-decoration: none; line-height: 1.6; }
+  .contact-item a:hover { color: var(--green-mid); }
+
+  .team-contacts { margin-top: 32px; }
+  .team-contact-card {
+    background: white; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; align-items: flex-start; gap: 14px;
+  }
+  .tc-avatar {
+    width: 42px; height: 42px; border-radius: 50%; background: var(--green-mid);
+    display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; flex-shrink: 0;
+  }
+  .tc-name { font-size: 0.9rem; font-weight: 700; color: var(--green-dark); }
+  .tc-loc { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+  .tc-phone { font-size: 0.82rem; color: var(--green-mid); margin-top: 4px; }
+
+  .contact-form-card {
+    background: white; border-radius: 20px; padding: 40px;
+    box-shadow: var(--shadow);
+  }
+  .contact-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 24px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--green-dark); color: rgba(255,255,255,0.75);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; max-width: 1200px; margin: 0 auto 48px; }
+  .footer-brand { }
+  .footer-brand h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.2rem; margin-bottom: 8px; }
+  .footer-brand .arabic { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 16px; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.8; }
+  .footer-links h4 { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-links ul { list-style: none; }
+  .footer-links ul li { margin-bottom: 10px; }
+  .footer-links ul li a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links ul li a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; max-width: 1200px; margin: 0 auto; font-size: 0.82rem; }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .whatsapp-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25d366; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.6rem; text-decoration: none;
+    transition: all 0.3s; animation: pulse 2s infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-8px); } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); } 50% { box-shadow: 0 4px 30px rgba(37,211,102,0.8); } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .nikah-highlight-grid, .nikah-services-grid, .reg-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 24px; }
+    .expansion-timeline { flex-direction: column; align-items: center; }
+    .timeline-arrow { transform: rotate(90deg); padding: 8px 0; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 5%; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .hero-stats { gap: 16px; }
+    .stat-num { font-size: 1.5rem; }
+  }
+
+  /* ─── HEADER UNDERLINE ─── */
+  .gold-underline {
+    position: relative; display: inline-block;
+  }
+  .gold-underline::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--gold), transparent); border-radius: 2px;
+  }
+
+  /* Alert banner */
+  .top-alert {
+    background: var(--gold); color: var(--green-dark); text-align: center;
+    padding: 8px 20px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+  }
+  nav { top: 36px; }
+  .mobile-menu { top: 106px; }
+  #home { padding-top: 136px; }
+
+  /* Success message */
+  .success-msg {
+    display: none; background: #d4edda; border: 1px solid #c3e6cb;
+    color: #155724; padding: 12px 16px; border-radius: 8px; margin-top: 12px;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP ALERT -->
+<div class="top-alert">
+  <i class="fas fa-star-and-crescent"></i>&nbsp;
+  Digital Nikah Nama — Approved by All India Muslim Personal Law Board &nbsp;|&nbsp;
+  Call: <a href="tel:+919850779324" style="color:var(--green-dark);font-weight:700;">+91 9850779324</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a class="nav-brand" href="#home">
+    <div class="nav-logo"><i class="fas fa-star-and-crescent"></i></div>
+    <div class="nav-title">Majlis Darul Quaza <span>wa Sharai Qidmat</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#governing">Council</a></li>
+    <li><a href="#nikah-services">Nikah</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#nikah-booking" class="cta-nav"><i class="fas fa-heart"></i> Book Nikah</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#services" onclick="closeMobile()">Our Services</a>
+  <a href="#team" onclick="closeMobile()">Leadership Team</a>
+  <a href="#governing" onclick="closeMobile()">Governing Council</a>
+  <a href="#nikah-services" onclick="closeMobile()">Nikah Services</a>
+  <a href="#marriage-reg" onclick="closeMobile()">Marriage Registration</a>
+  <a href="#contact" onclick="closeMobile()">Contact Us</a>
+  <a href="#nikah-booking" onclick="closeMobile()" style="color:var(--gold);font-weight:700;">📿 Book Nikah</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-star-and-crescent"></i> Registered NGO · Aurangabad, Maharashtra</div>
+    <div class="hero-arabic">مجلس دارالقضاء و شرعی خدمت</div>
+    <h1 class="hero-title">Majlis Darul Quaza<br/>wa <span class="gold">Sharai Qidmat</span></h1>
+    <p class="hero-subtitle">"Guiding Families with Shariyat and Law"</p>
+    <p class="hero-tagline">A registered Non-Government Organization working under the guidance of Indian Law and Shariyat — providing family counselling, dispute resolution, and comprehensive Shariyat-based legal services.</p>
+    <div class="hero-divider"></div>
+    <div class="hero-btns">
+      <a href="#nikah-booking" class="btn-primary"><i class="fas fa-heart"></i> Book Nikah</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-phone"></i> Get Counselling</a>
+      <a href="#services" class="btn-outline"><i class="fas fa-list"></i> Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Services Offered</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Leadership Members</div></div>
+      <div class="stat"><div class="stat-num">AIMPLB</div><div class="stat-label">Approved Digital Nikah Nama</div></div>
+      <div class="stat"><div class="stat-num">1981</div><div class="stat-label">Muslim Marriage Act</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <div class="arabic-text">بسم الله الرحمن الرحيم</div>
+          <p>In the name of Allah, the Most Gracious, the Most Merciful. We serve our community with justice, compassion, and adherence to both divine guidance and the laws of the Indian Republic.</p>
+          <br/>
+          <p style="font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold-light);text-align:right;">"وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ"</p>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);text-align:right;margin-top:6px;">"And We have not sent you except as a mercy to the worlds." — Al-Anbiya 21:107</p>
+        </div>
+        <div class="about-badge-float">
+          <div class="num">NGO</div>
+          <div class="lbl">Registered · Maharashtra</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-badge"><i class="fas fa-mosque"></i> About Us</div>
+        <h2 class="section-title">Serving the Community with <span class="gold">Justice & Compassion</span></h2>
+        <div class="section-divider"></div>
+        <p>We are a registered Non-Government Organization (NGO) working under the guidance of Indian Law and Shariyat. Our primary focus is on family counselling and resolving disputes in a peaceful and lawful manner.</p>
+        <p>We are <strong>not a court of law</strong>, but we help people settle matters through counselling and Shariyat guidance — bridging the gap between traditional Islamic jurisprudence and modern Indian legal frameworks to ensure every Muslim family has access to fair and dignified resolution.</p>
+        <p>Based in Aurangabad, we are expanding across Marathwada and Maharashtra, establishing a robust network of local councils to bring our services to every ward, taluka, and gram panchayat.</p>
+        <div class="about-pills">
+          <span class="pill"><i class="fas fa-check-circle"></i> Family Counselling</span>
+          <span class="pill"><i class="fas fa-check-circle"></i> Shariyat Guidance</span>
+          <span class="pill"><i class="fas fa-check-circle"></i> Legal Assistance</span>
+          <span class="pill"><i class="fas fa-check-circle"></i> Nikah Services</span>
+          <span class="pill"><i class="fas fa-check-circle"></i> Digital Documentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-badge"><i class="fas fa-hands-helping"></i> What We Offer</div>
+      <h2 class="section-title">Our <span class="gold">Services</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Comprehensive Shariyat-based legal and social services for the Muslim community, delivered with compassion, expertise, and adherence to Indian law.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-users"></i></div>
+        <h3>Family Counselling</h3>
+        <p>Expert guidance for family disputes, reconciliation, and emotional well-being through a combined approach of Islamic values and modern counselling practices.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-heart"></i></div>
+        <h3>Nikah Services</h3>
+        <p>Professionally conducted Nikah ceremonies through appointed and certified Quari-un-Nikah, trained in Shariyat, Muslim Personal Law, and Indian Law.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+        <h3>Digital Nikah Nama</h3>
+        <p>Legally recognized digital marriage certificates approved and appreciated by the All India Muslim Personal Law Board — valid under the Indian Evidence Act.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-id-card"></i></div>
+        <h3>Document Correction</h3>
+        <p>Assistance in correcting names and details in official documents including School Leaving Certificates, government IDs, and other legal records.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-passport"></i></div>
+        <h3>NRC & CAA Documentation</h3>
+        <p>Expert support and guidance for National Register of Citizens (NRC) and Citizenship Amendment Act (CAA) documentation and related legal procedures.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-home"></i></div>
+        <h3>Property Partition</h3>
+        <p>Shariyat-compliant property distribution and partition guidance, ensuring equitable distribution as per Islamic inheritance laws and Indian legal framework.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-gavel"></i></div>
+        <h3>Talaq, Khula & Faskh-e-Nikah</h3>
+        <p>Dignified and Shariyat-compliant dissolution of marriage services including Talaq (divorce), Khula (wife-initiated separation), and Faskh-e-Nikah (annulment).</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-child"></i></div>
+        <h3>Adoption Matters</h3>
+        <p>Guidance on Islamic principles of Kafala (guardianship) and adoption-related legal matters under both Shariyat and Indian law.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-book-quran"></i></div>
+        <h3>Shariyat-Based Legal Guidance</h3>
+        <p>Comprehensive consultations for any matter requiring Islamic jurisprudence guidance in conjunction with Indian legal provisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL NIKAH HIGHLIGHT -->
+<section id="digital-nikah">
+  <div class="section-inner">
+    <div class="nikah-highlight-grid">
+      <div class="nikah-highlight-text reveal">
+        <div class="section-badge"><i class="fas fa-star"></i> Special Feature</div>
+        <h2 class="section-title">Digital Nikah Nama in the <span class="gold">Modern Era</span></h2>
+        <div class="section-divider"></div>
+        <p>In today's digital age, a Digital Nikah Nama represents a transformative step in protecting the legal rights of Muslim couples. Our Digital Nikah Nama is officially approved and appreciated by the <strong style="color:var(--gold-light)">All India Muslim Personal Law Board (AIMPLB)</strong>.</p>
+        <p>Unlike traditional handwritten certificates that can be lost, damaged, or disputed, the Digital Nikah Nama provides a permanent, tamper-proof, and legally recognized record of marriage — accessible anytime, anywhere.</p>
+        <p>Under the <strong style="color:var(--gold-light)">Indian Evidence Act</strong>, electronic records produced from a digital system are admissible as evidence. This makes the Digital Nikah Nama extremely valuable in courts, government offices, visa applications, insurance claims, and inheritance disputes.</p>
+        <a href="#nikah-booking" class="btn-primary" style="margin-top:24px;display:inline-flex;"><i class="fas fa-download"></i> Get Your Digital Nikah Nama</a>
+      </div>
+      <div class="nikah-card reveal">
+        <div class="nikah-feature">
+          <div class="nikah-feat-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="nikah-feat-text">
+            <h4>Legally Admissible Evidence</h4>
+            <p>Valid under Section 65B of the Indian Evidence Act as certified electronic record — accepted by courts, banks, and government bodies.</p>
+          </div>
+        </div>
+        <div class="nikah-feature">
+          <div class="nikah-feat-icon"><i class="fas fa-globe"></i></div>
+          <div class="nikah-feat-text">
+            <h4>Universally Accessible</h4>
+            <p>Access your marriage certificate digitally from anywhere in the world — essential for visa applications, travel documents, and overseas legal matters.</p>
+          </div>
+        </div>
+        <div class="nikah-feature">
+          <div class="nikah-feat-icon"><i class="fas fa-language"></i></div>
+          <div class="nikah-feat-text">
+            <h4>English-Language Documentation</h4>
+            <p>Our Nikah Nama in English ensures compatibility with all modern digital systems, government databases, and international institutions.</p>
+          </div>
+        </div>
+        <div class="nikah-feature">
+          <div class="nikah-feat-icon"><i class="fas fa-check-double"></i></div>
+          <div class="nikah-feat-text">
+            <h4>AIMPLB Approved</h4>
+            <p>The format is recognized and endorsed by the All India Muslim Personal Law Board, ensuring both religious validity and institutional credibility.</p>
+          </div>
+        </div>
+        <div class="nikah-feature">
+          <div class="nikah-feat-icon"><i class="fas fa-lock"></i></div>
+          <div class="nikah-feat-text">
+            <h4>Tamper-Proof & Permanent</h4>
+            <p>Digital records cannot be lost, forged, or destroyed — ensuring your marriage documentation remains secure and verifiable for generations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 50px;">
+      <div class="section-badge"><i class="fas fa-users"></i> Our Leadership</div>
+      <h2 class="section-title">The <span class="gold">Leadership Team</span></h2>
+      <div class="section-divider" style="margin:0 auto 20px;"></div>
+      <p class="section-lead" style="text-align:center;">Guided by scholars, advocates, and dedicated social workers committed to serving the community.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-card-header">
+          <div class="team-avatar"><i class="fas fa-user-graduate"></i></div>
+          <div class="team-name">Mufti Sayyed Imamoddin<br/>Mohammed Aale Madni</div>
+          <span class="team-role">President Cum Ameer-e-Shariyat</span>
+        </div>
+        <div class="team-card-body">
+          <div class="team-loc"><i class="fas fa-map-marker-alt"></i> Maqsood Colony, Aurangabad</div>
+          <div style="margin-top:10px;">
+            <a href="tel:+919766668886" style="color:var(--green-mid);font-size:0.82rem;display:block;"><i class="fas fa-phone"></i> +91 9766668886</a>
+            <a href="tel:+919819919248" style="color:var(--green-mid);font-size:0.82rem;display:block;margin-top:4px;"><i class="fas fa-phone"></i> +91 9819919248</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-card-header">
+          <div class="team-avatar"><i class="fas fa-balance-scale"></i></div>
+          <div class="team-name">Adv. Nawab Patel</div>
+          <span class="team-role">General Secretary Cum Naib Ameer-e-Shariyat</span>
+        </div>
+        <div class="team-card-body">
+          <div class="team-loc"><i class="fas fa-map-marker-alt"></i> Jinsi, Aurangabad</div>
+          <div style="margin-top:10px;">
+            <a href="tel:+919850779324" style="color:var(--green-mid);font-size:0.82rem;display:block;"><i class="fas fa-phone"></i> +91 9850779324</a>
+            <a href="tel:+919226786100" style="color:var(--green-mid);font-size:0.82rem;display:block;margin-top:4px;"><i class="fas fa-phone"></i> +91 9226786100</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-card-header">
+          <div class="team-avatar"><i class="fas fa-balance-scale"></i></div>
+          <div class="team-name">Adv. Ahemad Khan</div>
+          <span class="team-role">Vice President</span>
+        </div>
+        <div class="team-card-body">
+          <div class="team-loc"><i class="fas fa-map-marker-alt"></i> Begumpura, Aurangabad</div>
+          <div style="margin-top:10px;">
+            <a href="tel:+919923734786" style="color:var(--green-mid);font-size:0.82rem;display:block;"><i class="fas fa-phone"></i> +91 9923734786</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-card-header">
+          <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+          <div class="team-name">Md. Yusuf Nizami</div>
+          <span class="team-role">Joint Secretary</span>
+        </div>
+        <div class="team-card-body">
+          <div class="team-loc"><i class="fas fa-map-marker-alt"></i> Ranmastpura Shahagunj, Aurangabad</div>
+          <div style="margin-top:10px;">
+            <a href="tel:+917744870475" style="color:var(--green-mid);font-size:0.82rem;display:block;"><i class="fas fa-phone"></i> +91 7744870475</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-card-header">
+          <div class="team-avatar"><i class="fas fa-coins"></i></div>
+          <div class="team-name">Sajid Begu Patel</div>
+          <span class="team-role">Treasurer</span>
+        </div>
+        <div class="team-card-body">
+          <div class="team-loc"><i class="fas fa-map-marker-alt"></i> Kailash Nagar, Aurangabad</div>
+          <div style="margin-top:10px;">
+            <a href="tel:+919175506785" style="color:var(--green-mid);font-size:0.82rem;display:block;"><i class="fas fa-phone"></i> +91 9175506785</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-card-header">
+          <div class="team-avatar"><i class="fas fa-star-and-crescent"></i></div>
+          <div class="team-name">Maulana Shaikh Gaffar</div>
+          <span class="team-role">Member</span>
+        </div>
+        <div class="team-card-body">
+          <div class="team-loc"><i class="fas fa-map-marker-alt"></i> Aurangabad</div>
+        </div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-card-header" style="background:linear-gradient(135deg,#4a1a4a,#7a3a7a);">
+          <div class="team-avatar" style="border-color:#e0a0e0;color:#e0a0e0;background:rgba(224,160,224,0.15);"><i class="fas fa-user"></i></div>
+          <div class="team-name">Sayyeda Shad Abed</div>
+          <span class="team-role" style="background:rgba(224,160,224,0.2);color:#e0a0e0;">Member — Female Representative</span>
+        </div>
+        <div class="team-card-body">
+          <div class="team-loc"><i class="fas fa-map-marker-alt"></i> Aurangabad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNING COUNCIL -->
+<section id="governing">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-badge"><i class="fas fa-sitemap"></i> Governing Structure</div>
+      <h2 class="section-title">Majlis-e-<span class="gold">Mashawarat</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Our governing council structure ensures broad community representation and grassroots-level service delivery across Marathwada and Maharashtra.</p>
+    </div>
+
+    <div class="council-intro reveal">
+      <p>The <strong>Majlis-e-Mashawarat</strong> (Consultative Council) is the grassroots governance body of our organization. It operates at every ward, taluka, and gram panchayat level to ensure that Shariyat guidance and counselling services are accessible to every Muslim family — not just those in urban centres. Each council operates with strict independence from political affiliations, ensuring impartial and community-centered service delivery.</p>
+    </div>
+
+    <div class="reveal" style="margin-bottom:40px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:20px;font-size:1.3rem;">Expansion Plan</h3>
+      <div class="expansion-timeline">
+        <div class="timeline-node">
+          <div class="city">Aurangabad</div>
+          <div class="sub">Headquarters · Phase 1 ✓</div>
+        </div>
+        <div class="timeline-arrow">→</div>
+        <div class="timeline-node">
+          <div class="city">Marathwada</div>
+          <div class="sub">Regional Expansion · Phase 2</div>
+        </div>
+        <div class="timeline-arrow">→</div>
+        <div class="timeline-node">
+          <div class="city">Maharashtra</div>
+          <div class="sub">State-Wide Network · Phase 3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-bottom:24px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:8px;font-size:1.3rem;">7-Member Council Composition</h3>
+      <p style="color:var(--text-mid);font-size:0.95rem;margin-bottom:28px;">Every ward/taluka/gram panchayat council comprises exactly 7 members with the following representation:</p>
+    </div>
+    <div class="council-structure reveal">
+      <div class="council-role-card">
+        <div class="council-role-icon"><i class="fas fa-mosque"></i></div>
+        <h4>2 × Mufti / Aalim</h4>
+        <p>Islamic scholars providing Shariyat guidance and fatwa expertise</p>
+      </div>
+      <div class="council-role-card">
+        <div class="council-role-icon"><i class="fas fa-balance-scale"></i></div>
+        <h4>2 × Advocates</h4>
+        <p>Qualified lawyers providing Indian legal counsel and documentation support</p>
+      </div>
+      <div class="council-role-card">
+        <div class="council-role-icon"><i class="fas fa-hands-helping"></i></div>
+        <h4>2 × Social Workers</h4>
+        <p>Community-based workers handling outreach, counselling, and support services</p>
+      </div>
+      <div class="council-role-card" style="border-top-color:#9b59b6;">
+        <div class="council-role-icon" style="color:#9b59b6;"><i class="fas fa-user-friends"></i></div>
+        <h4>1 × Female Representative</h4>
+        <p>Ensuring women's voices, concerns, and rights are represented in every council</p>
+      </div>
+    </div>
+    <div class="council-note reveal">
+      <i class="fas fa-exclamation-circle"></i>
+      <p><strong>Important:</strong> No member of the Majlis-e-Mashawarat shall be directly affiliated with or a member of any political party. This ensures that all decisions are made solely in the interest of the community, free from political bias or influence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NIKAH SERVICES -->
+<section id="nikah-services">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-badge"><i class="fas fa-heart"></i> Nikah Services</div>
+      <h2 class="section-title">Professional <span class="gold">Nikah Services</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Our certified Quari-un-Nikah program ensures every Nikah ceremony is conducted with the highest standards of Islamic propriety and legal compliance.</p>
+    </div>
+    <div class="nikah-services-grid">
+      <div class="reveal">
+        <ul class="nikah-info-list">
+          <li>
+            <i class="fas fa-user-check icon"></i>
+            <div>
+              <h4>Appointed Quari-un-Nikah per Ward</h4>
+              <p>Each ward has a designated, trained, and certified Quari-un-Nikah to ensure accessible Nikah services for every community member.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-language icon"></i>
+            <div>
+              <h4>Trilingual Proficiency Required</h4>
+              <p>Every Quari-un-Nikah must be proficient in <strong>English</strong> (for legal documentation), <strong>Arabic</strong> (for Islamic recitations), and <strong>Urdu</strong> (for community communication).</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-graduation-cap icon"></i>
+            <div>
+              <h4>Mandatory Comprehensive Training</h4>
+              <p>All officiants undergo rigorous training in Shariyat principles, Muslim Personal Law (MPL), and Indian Law — including the Muslim Marriage Registration Act, 1981.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-certificate icon"></i>
+            <div>
+              <h4>Certification Required</h4>
+              <p>Only individuals who have successfully completed training and received official certification from Majlis Darul Quaza are authorized to perform Nikah ceremonies.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-file-signature icon"></i>
+            <div>
+              <h4>Comprehensive Documentation</h4>
+              <p>Every Nikah is accompanied by proper documentation — Nikah Nama in English, Urdu, and Arabic — ensuring complete legal and religious validity.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-digital-tachograph icon"></i>
+            <div>
+              <h4>Digital Record Keeping</h4>
+              <p>All Nikah records are maintained in a secure digital registry, enabling future verification and issuance of certified copies whenever required.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- BOOKING FORM -->
+      <div id="nikah-booking" class="booking-form-card reveal">
+        <h3>📿 Book Your Nikah</h3>
+        <p>Fill out the form below and our team will contact you to arrange your Nikah ceremony.</p>
+        <div class="form-group">
+          <label>Groom's Full Name *</label>
+          <input type="text" placeholder="Enter groom's name" />
+        </div>
+        <div class="form-group">
+          <label>Bride's Full Name *</label>
+          <input type="text" placeholder="Enter bride's name" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" />
+        </div>
+        <div class="form-group">
+          <label>Location / Venue</label>
+          <input type="text" placeholder="City, Venue Name" />
+        </div>
+        <div class="form-group">
+          <label>Contact Number *</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" />
+        </div>
+        <div class="form-group">
+          <label>Special Requirements</label>
+          <textarea placeholder="Any specific requirements or questions..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm('nikahSuccess')">
+          <i class="fas fa-heart"></i> Submit Nikah Booking
+        </button>
+        <div id="nikahSuccess" class="success-msg"><i class="fas fa-check-circle"></i> Your booking request has been submitted! Our team will contact you within 24 hours. Jazak'Allah Khair!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARRIAGE REGISTRATION -->
+<section id="marriage-reg">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-badge"><i class="fas fa-file-contract"></i> Legal Compliance</div>
+      <h2 class="section-title">Marriage <span class="gold">Registration</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Understanding the legal requirements for marriage registration is essential. We guide families through every step of this important process.</p>
+    </div>
+    <div class="reg-grid">
+      <div class="reveal">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:24px;font-size:1.3rem;">Registration Process</h3>
+        <div class="reg-steps">
+          <div class="reg-step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Mandatory Registration</h4>
+              <p>Under the <strong>Muslim Marriage Registration Act, 1981</strong> (as applicable in Maharashtra), all Muslim marriages must be officially registered.</p>
+            </div>
+          </div>
+          <div class="reg-step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>30-Day Time Limit</h4>
+              <p>Registration must be completed within <strong>30 days</strong> of the Nikah ceremony. Delay in registration can lead to legal complications and additional procedures.</p>
+            </div>
+          </div>
+          <div class="reg-step">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Required Documents</h4>
+              <p>Nikah Nama signed by officiating Quari-un-Nikah and witnesses, ID proofs of both parties, photographs, and address proof documents.</p>
+            </div>
+          </div>
+          <div class="reg-step">
+            <div class="step-num">4</div>
+            <div>
+              <h4>English-Language Nikah Nama</h4>
+              <p>The English-language format is essential for compatibility with digital government systems, courts, banks, and international institutions.</p>
+            </div>
+          </div>
+          <div class="reg-step">
+            <div class="step-num">5</div>
+            <div>
+              <h4>We Handle Everything</h4>
+              <p>Our team assists you through the entire registration process — from document preparation to submission — ensuring accuracy and timely completion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="law-card reveal">
+        <h3>⚖️ Legal Importance</h3>
+        <div class="law-point">
+          <i class="fas fa-check-circle"></i>
+          <p><strong>Indian Evidence Act:</strong> A registered Nikah Nama serves as primary evidence of marriage, admissible in courts of law under the Indian Evidence Act, 1872.</p>
+        </div>
+        <div class="law-point">
+          <i class="fas fa-check-circle"></i>
+          <p><strong>Digital Records:</strong> Under Section 65B of the Indian Evidence Act, digital records certified by a competent authority are fully admissible as electronic evidence.</p>
+        </div>
+        <div class="law-point">
+          <i class="fas fa-check-circle"></i>
+          <p><strong>Property & Inheritance:</strong> Registered marriages protect spousal rights in property ownership, succession, and inheritance under both Shariyat and Indian law.</p>
+        </div>
+        <div class="law-point">
+          <i class="fas fa-check-circle"></i>
+          <p><strong>Government Benefits:</strong> Required for spouse visas, passport applications, bank joint accounts, insurance nominations, and all government schemes.</p>
+        </div>
+        <div class="law-point">
+          <i class="fas fa-check-circle"></i>
+          <p><strong>Child Rights:</strong> Protects legitimacy and inheritance rights of children, and simplifies documentation for school admissions and other child-related services.</p>
+        </div>
+        <div class="law-point">
+          <i class="fas fa-check-circle"></i>
+          <p><strong>Dispute Resolution:</strong> A registered Nikah Nama is the first and most critical document in any matrimonial dispute, divorce proceedings, or maintenance claims.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 50px;">
+      <div class="section-badge"><i class="fas fa-envelope"></i> Get In Touch</div>
+      <h2 class="section-title">Contact <span class="gold">Us</span></h2>
+      <div class="section-divider" style="margin:0 auto 20px;"></div>
+      <p class="section-lead" style="text-align:center;">Reach out to us for any guidance, counselling, or to book our services. We are here to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info reveal">
+          <h3>Our Office</h3>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Main Office Address</h4>
+              <p>4/14/81 Jinsi, Aurangabad 431001<br/>Maharashtra, India</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Phone Numbers</h4>
+              <a href="tel:+919850779324">+91 9850779324</a><br/>
+              <a href="tel:+919226786100">+91 9226786100</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email Address</h4>
+              <a href="mailto:darulquazaaurangabad@gmail.com">darulquazaaurangabad@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/919850779324" target="_blank">Chat on WhatsApp: +91 9850779324</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-contacts reveal">
+          <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:20px;font-size:1.2rem;">Direct Contacts</h3>
+          <div class="team-contact-card">
+            <div class="tc-avatar"><i class="fas fa-user-graduate"></i></div>
+            <div>
+              <div class="tc-name">Mufti Imamoddin Madni</div>
+              <div class="tc-loc"><i class="fas fa-map-marker-alt"></i> Maqsood Colony, Aurangabad</div>
+              <div class="tc-phone"><a href="tel:+919766668886">+91 9766668886</a> · <a href="tel:+919819919248">+91 9819919248</a></div>
+            </div>
+          </div>
+          <div class="team-contact-card">
+            <div class="tc-avatar"><i class="fas fa-balance-scale"></i></div>
+            <div>
+              <div class="tc-name">Adv. Nawab Patel</div>
+              <div class="tc-loc"><i class="fas fa-map-marker-alt"></i> Jinsi, Aurangabad</div>
+              <div class="tc-phone"><a href="tel:+919850779324">+91 9850779324</a> · <a href="tel:+919226786100">+91 9226786100</a></div>
+            </div>
+          </div>
+          <div class="team-contact-card">
+            <div class="tc-avatar"><i class="fas fa-balance-scale"></i></div>
+            <div>
+              <div class="tc-name">Adv. Ahemad Khan</div>
+              <div class="tc-loc"><i class="fas fa-map-marker-alt"></i> Begumpura, Aurangabad</div>
+              <div class="tc-phone"><a href="tel:+919923734786">+91 9923734786</a></div>
+            </div>
+          </div>
+          <div class="team-contact-card">
+            <div class="tc-avatar"><i class="fas fa-user-tie"></i></div>
+            <div>
+              <div class="tc-name">Md. Yusuf Nizami</div>
+              <div class="tc-loc"><i class="fas fa-map-marker-alt"></i> Ranmastpura Shahagunj, Aurangabad</div>
+              <div class="tc-phone"><a href="tel:+917744870475">+91 7744870475</a></div>
+            </div>
+          </div>
+          <div class="team-contact-card">
+            <div class="tc-avatar"><i class="fas fa-coins"></i></div>
+            <div>
+              <div class="tc-name">Sajid Begu Patel</div>
+              <div class="tc-loc"><i class="fas fa-map-marker-alt"></i> Kailash Nagar, Aurangabad</div>
+              <div class="tc-phone"><a href="tel:+919175506785">+91 9175506785</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal">
+        <h3>Send Us a Message</h3>
+        <div class="form-group">
+          <label>Your Full Name *</label>
+          <input type="text" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Service Required *</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Family Counselling</option>
+            <option>Nikah Services</option>
+            <option>Digital Nikah Nama</option>
+            <option>Document Correction</option>
+            <option>NRC / CAA Documentation</option>
+            <option>Property Partition</option>
+            <option>Talaq / Khula / Faskh-e-Nikah</option>
+            <option>Adoption Matters</option>
+            <option>Shariyat Legal Guidance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message *</label>
+          <textarea rows="5" placeholder="Describe your situation or query in brief..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm('contactSuccess')">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <div id="contactSuccess" class="success-msg"><i class="fas fa-check-circle"></i> Your message has been sent! We will get back to you within 24 hours. Jazak'Allah Khair!</div>
+        <div style="margin-top:20px;text-align:center;">
+          <a href="https://wa.me/919850779324?text=Assalamu%20Alaikum%2C%20I%20need%20your%20guidance%20regarding%20a%20matter." target="_blank" class="btn-outline" style="color:var(--green-dark);border-color:var(--green-mid);display:inline-flex;align-items:center;gap:8px;padding:12px 24px;">
+            <i class="fab fa-whatsapp" style="color:#25d366;font-size:1.2rem;"></i> Or Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="arabic">مجلس دارالقضاء و شرعی خدمت</div>
+      <h3>Majlis Darul Quaza wa Sharai Qidmat</h3>
+      <p style="margin-top:12px;">A registered NGO working under Indian Law and Shariyat, providing family counselling, Nikah services, and Shariyat-based legal guidance to the Muslim community.</p>
+      <div style="margin-top:20px;display:flex;gap:12px;">
+        <a href="https://wa.me/919850779324" target="_blank" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;font-size:1rem;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='#25d366'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:darulquazaaurangabad@gmail.com" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;font-size:1rem;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='var(--gold)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#digital-nikah">Digital Nikah Nama</a></li>
+        <li><a href="#team">Leadership Team</a></li>
+        <li><a href="#governing">Governing Council</a></li>
+        <li><a href="#nikah-services">Nikah Services</a></li>
+        <li><a href="#marriage-reg">Marriage Registration</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact Info</h4>
+      <ul>
+        <li><a href="#">📍 4/14/81 Jinsi, Aurangabad 431001</a></li>
+        <li><a href="tel:+919850779324">📞 +91 9850779324</a></li>
+        <li><a href="tel:+919226786100">📞 +91 9226786100</a></li>
+        <li><a href="mailto:darulquazaaurangabad@gmail.com">✉️ darulquazaaurangabad@gmail.com</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:16px;background:rgba(200,168,75,0.1);border:1px solid rgba(200,168,75,0.2);border-radius:10px;">
+        <p style="font-size:0.8rem;color:var(--gold-light);margin-bottom:4px;">Office Hours</p>
+        <p style="font-size:0.85rem;">Mon–Sat: 10:00 AM – 6:00 PM</p>
+        <p style="font-size:0.85rem;">Friday: Closed during Jumu'ah</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Majlis Darul Quaza wa Sharai Qidmat. All rights reserved.</p>
+    <p style="color:var(--gold);">جزاك الله خيرًا · May Allah reward you with goodness</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919850779324?text=Assalamu%20Alaikum%2C%20I%20need%20guidance%20from%20Majlis%20Darul%20Quaza." 
+   target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit mock
+  function submitForm(successId) {
+    const el = document.getElementById(successId);
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 5000);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
